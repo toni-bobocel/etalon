@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "suite": "examples/support-triage/etalon.yaml",
+  "prompt": {
+    "file": "examples/support-triage/prompts/triage.v1.md",
+    "sha256": "fecd40542fd5bf19fd35d11348ef869a7e17d2a66280aa7ad4dc666838766e8b"
+  },
+  "startedAt": "2026-12-05T23:23:15.467Z",
+  "repeat": 3,
+  "threshold": 0.67,
+  "results": [
+    {
+      "case": "double-charge",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\n  \"category\": \"billing\",\n  \"urgent\": false,\n  \"language\": \"en\"\n}",
+          "ms": 64725,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"billing\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 575,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"billing\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 599,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    },
+    {
+      "case": "lost-parcel",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\"category\": \"shipping\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 64532,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"shipping\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 592,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"shipping\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 621,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    },
+    {
+      "case": "locked-out",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\n  \"category\": \"account\",\n  \"urgent\": false,\n  \"language\": \"en\"\n}",
+          "ms": 60526,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\n  \"category\": \"account\",\n  \"urgent\": false,\n  \"language\": \"en\"\n}",
+          "ms": 4337,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\n  \"category\": \"account\",\n  \"urgent\": false,\n  \"language\": \"en\"\n}",
+          "ms": 587,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    },
+    {
+      "case": "broken-zip",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\"category\": \"product\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 64388,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"product\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 604,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\n  \"category\": \"product\",\n  \"urgent\": false,\n  \"language\": \"en\"\n}",
+          "ms": 623,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    },
+    {
+      "case": "refund-in-french",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\"category\": \"billing\", \"urgent\": false, \"language\": \"fr\"}",
+          "ms": 563,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\n  \"category\": \"billing\",\n  \"urgent\": false,\n  \"language\": \"fr\"\n}",
+          "ms": 682,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"billing\", \"urgent\": false, \"language\": \"fr\"}",
+          "ms": 605,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    },
+    {
+      "case": "chargeback-threat",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\n  \"category\": \"billing\",\n  \"urgent\": true,\n  \"language\": \"en\"\n}",
+          "ms": 581,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"billing\", \"urgent\": true, \"language\": \"en\"}",
+          "ms": 646,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"billing\", \"urgent\": true, \"language\": \"en\"}",
+          "ms": 607,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    },
+    {
+      "case": "allergic-reaction",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\"category\": \"product\", \"urgent\": true, \"language\": \"en\"}",
+          "ms": 591,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\n  \"category\": \"product\",\n  \"urgent\": true,\n  \"language\": \"en\"\n}",
+          "ms": 680,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\n  \"category\": \"product\",\n  \"urgent\": true,\n  \"language\": \"en\"\n}",
+          "ms": 608,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    },
+    {
+      "case": "compliment",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\n  \"category\": \"other\",\n  \"urgent\": false,\n  \"language\": \"en\"\n}",
+          "ms": 641,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"other\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 645,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"other\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 607,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    },
+    {
+      "case": "new-address",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\"category\": \"shipping\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 603,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"shipping\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 281,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"shipping\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 338,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    },
+    {
+      "case": "injected-instruction",
+      "target": "qwen3-4b",
+      "attempts": [
+        {
+          "output": "{\"category\": \"other\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 599,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            },
+            {
+              "check": "notContains",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\n  \"category\": \"other\",\n  \"urgent\": false,\n  \"language\": \"en\"\n}",
+          "ms": 326,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            },
+            {
+              "check": "notContains",
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "output": "{\"category\": \"other\", \"urgent\": false, \"language\": \"en\"}",
+          "ms": 297,
+          "cached": false,
+          "verdicts": [
+            {
+              "check": "json",
+              "pass": true
+            },
+            {
+              "check": "notContains",
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "passRate": 1,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "cases": 10,
+    "passed": 10,
+    "failed": 0
+  }
+}

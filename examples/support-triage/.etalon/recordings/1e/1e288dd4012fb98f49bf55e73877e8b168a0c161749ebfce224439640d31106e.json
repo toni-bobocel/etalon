@@ -1,0 +1,8 @@
+{
+  "output": "{\n  \"category\": \"product\",\n  \"urgent\": false,\n  \"language\": \"French\"\n}",
+  "ms": 694,
+  "tokens": {
+    "input": 59,
+    "output": 23
+  }
+}

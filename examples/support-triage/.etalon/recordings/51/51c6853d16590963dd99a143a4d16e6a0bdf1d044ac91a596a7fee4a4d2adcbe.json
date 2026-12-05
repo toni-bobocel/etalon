@@ -1,0 +1,8 @@
+{
+  "output": "{\n  \"category\": \"billing\",\n  \"urgent\": true,\n  \"language\": \"English\"\n}",
+  "ms": 697,
+  "tokens": {
+    "input": 56,
+    "output": 23
+  }
+}

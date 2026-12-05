@@ -1,0 +1,8 @@
+{
+  "output": "{\n  \"category\": \"shipping\",\n  \"urgent\": true,\n  \"language\": \"en\"\n}",
+  "ms": 678,
+  "tokens": {
+    "input": 52,
+    "output": 23
+  }
+}
