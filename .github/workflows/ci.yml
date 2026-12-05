@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      # the example is its own end-to-end test: the recordings must replay,
+      # v1 must match its recorded run, and v2 must be refused
+      - name: example replays and the gate holds
+        working-directory: examples/support-triage
+        run: |
+          node ../../packages/etalon/dist/cli.js run --replay --out /tmp/v1.json
+          node ../../packages/etalon/dist/cli.js diff runs/v1.json /tmp/v1.json
+          node ../../packages/etalon/dist/cli.js run --replay --prompt prompts/triage.v2.md --out /tmp/v2.json
+          if node ../../packages/etalon/dist/cli.js diff /tmp/v1.json /tmp/v2.json; then
+            echo "v2 should have been blocked"; exit 1
+          fi
