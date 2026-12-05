@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>etalon: measure a prompt before you ship it</title>
+  <meta name="description" content="A regression suite for prompts. The same cases are replayed against every new version of a prompt or model, scored, and a pull request that makes things worse is blocked.">
+  <meta name="theme-color" content="#f3f2ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f2ec'/%3E%3Cpath d='M4 22h24M8 22v-6M12 22v-3M16 22v-9M20 22v-3M24 22v-6' stroke='%2314201b' stroke-width='2'/%3E%3C/svg%3E">
+  <meta property="og:title" content="etalon">
+  <meta property="og:description" content="Measure a prompt before you ship it.">
+  <meta property="og:image" content="https://toni-bobocel.github.io/etalon/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="#top">étalon</a>
+    <nav aria-label="Sections">
+      <a href="#bench">the bench</a>
+      <a href="#review">in review</a>
+      <a href="#checks">checks</a>
+      <a href="https://github.com/toni-bobocel/etalon">source ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <h1 class="hero__title">
+        <span class="line">Measure a prompt</span>
+        <span class="line">before you ship it.</span>
+      </h1>
+      <div class="hero__foot">
+        <p class="hero__lede">The same cases are replayed against every new version of a prompt or a model. Each answer is checked, the run is compared with the last one, and a pull request that makes things worse does not merge.</p>
+        <pre class="hero__cmd"><code>etalon run --out head.json
+etalon diff base.json head.json</code></pre>
+      </div>
+      <figure class="rule" aria-label="Ten cases out of ten passing, then six">
+        <svg class="rule__svg" aria-hidden="true"></svg>
+        <figcaption class="rule__read"><b class="rule__n">10</b><span>/10</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="bench" id="bench">
+      <div class="bench__intro">
+        <h2>Two prompts, the same ten messages.</h2>
+        <p>A shop sorts its inbox with a model. Someone rewrites the prompt to be shorter, and it reads just as well. Each message is sent three times to the same model; two good answers out of three is a pass.</p>
+        <fieldset class="switch" aria-label="Prompt version">
+          <button type="button" data-v="v1" aria-pressed="true">v1, in production</button>
+          <button type="button" data-v="v2" aria-pressed="false">v2, the rewrite</button>
+        </fieldset>
+      </div>
+
+      <div class="bench__grid">
+        <figure class="prompt">
+          <figcaption class="prompt__name"></figcaption>
+          <pre class="prompt__text"></pre>
+        </figure>
+        <ol class="cases" aria-live="polite"></ol>
+      </div>
+
+      <p class="verdict"><span class="verdict__stamp"></span><span class="verdict__text"></span></p>
+    </section>
+
+    <section class="review" id="review">
+      <div class="review__copy">
+        <h2>It answers in the pull request.</h2>
+        <p>Every answer is recorded next to the suite and committed with it. In CI the suite replays those recordings, so the check needs no API key, costs nothing and gives the same result twice. When the prompt changes, someone runs it once against the real model, and the new recordings go into the same pull request as the prompt.</p>
+      </div>
+      <pre class="ci"><code>- run: pnpm etalon run --replay --out head.json
+- run: pnpm etalon diff base.json head.json --md comment.md
+- uses: marocchino/sticky-pull-request-comment@v2
+  with: { path: comment.md }</code></pre>
+      <article class="comment" aria-label="The comment it leaves">
+        <header><b>etalon</b> commented</header>
+        <div class="comment__body"></div>
+      </article>
+    </section>
+
+    <section class="checks" id="checks">
+      <h2>Seven checks, no judge.</h2>
+      <dl class="checks__list">
+        <div><dt>json</dt><dd>The answer holds a JSON object, and the fields the case names have those values. Prose and code fences around it are fine.</dd></div>
+        <div><dt>equals</dt><dd>The whole answer, ignoring case and spaces at the ends.</dd></div>
+        <div><dt>oneOf</dt><dd>One of a short list of labels.</dd></div>
+        <div><dt>contains</dt><dd>Every word or phrase given appears somewhere.</dd></div>
+        <div><dt>notContains</dt><dd>None of them does. The way to catch an answer that obeyed an injected instruction.</dd></div>
+        <div><dt>matches</dt><dd>A regular expression, across lines.</dd></div>
+        <div><dt>maxChars</dt><dd>Short enough for the place it will be shown.</dd></div>
+      </dl>
+      <p class="checks__why">There is no model grading another model. A judge costs a call per case, drifts with its own version and is hard to argue with in review. The checks above are dull on purpose: when one fails, the comment says exactly which field came back wrong.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>etalon · MIT · Toni Bobocel, 2026</p>
+    <p>The answers on this page were recorded from qwen3-vl 4B, running locally through Ollama.</p>
+  </footer>
+</body>
+</html>

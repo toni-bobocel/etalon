@@ -6,6 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "etalon": "node packages/etalon/dist/cli.js",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
